@@ -35,5 +35,7 @@ outputs/
 # OS / Editor
 .DS_Store
 Thumbs.db
+desktop.ini
+Desktop.ini
 .vscode/
 .idea/
