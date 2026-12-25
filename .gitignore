@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Dữ liệu nặng, cache Qwen, checkpoint và kết quả chạy (chỉ lưu trên Google Drive)
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+*.onnx
+*.jsonl
+*.parquet
+*.zip
+*.tar.gz
+*.h5
+Datasets/
+ThucNghiem/
+runs/
+checkpoints/
+cache/
+outputs/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
