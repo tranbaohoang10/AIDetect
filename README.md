@@ -11,14 +11,14 @@ Kho mã nguồn chuẩn của đề tài khóa luận tốt nghiệp:
 
 ```text
 AIDetect/
-├── 00_preprocessing.ipynb   # Toàn bộ tiền xử lý sạch FAIDSet (Lingua >= 0.90, khử rò rỉ 3 tầng exact + prefix-60 + MinHash 5-gram, chia val_dev/val_cal, khóa test_locked) & trích xuất 1 lượt cache Qwen2.5-0.5B (512 token)
-├── 01_baseline_A.ipynb      # Toàn bộ Baseline A (A_raw sát tác giả 7975b8f vs A_clean zero-mean/Nyquist + ResNet-18 3 lớp), chẩn đoán 4 yếu tố lớp Collab trên val_dev/val_cal, mốc phụ SmallCNN & Stats51, Hợp đồng Giao diện feat_a_256
+├── 00_preprocessing.ipynb   # Toàn bộ tiền xử lý sạch FAIDSet_clean_v1.1 (Lingua >= 0.90, khử rò rỉ 3 tầng exact + prefix-60 + MinHash 5-gram, LEN_BINS [0,50,100,151,251,inf] right=False, chia val_dev/val_cal theo cụm nguồn, tái tạo mù test_locked) & re-index/trích xuất 1 lượt cache Qwen2.5-0.5B (512 token)
+├── 01_baseline_A.ipynb      # Toàn bộ Baseline A trên v1.1 đủ 3 seed 42/43/44 (A_raw sát tác giả 7975b8f vs A_clean zero-mean/Nyquist + ResNet-18 3 lớp), mốc phụ SmallCNN (~276k) & Stats51, Calibration 2 bước (FPR_H <= 5%) + 5-fold StratifiedGroupKFold OOF, đánh giá theo nguồn sinh và Hợp đồng Giao diện feat_a_256
 ├── requirements.txt         # Danh sách thư viện chuẩn cho Google Colab GPU
 ├── .gitignore               # Chặn dữ liệu nặng (*.jsonl, *.pt, *.bin, *.zip) và tệp hệ thống (desktop.ini)
 └── README.md
 ```
 
-Mỗi notebook **tự chạy hoàn chỉnh từ đầu tới cuối trên Google Colab GPU** (không tách file `.py` rời rạc), tự gắn Google Drive `/content/drive/MyDrive/KhoaLuan`, tự lưu dữ liệu sạch vào `Datasets/FAIDSet_clean_v1/` và lưu kết quả/checkpoint/SHA-256 vào `ThucNghiem/00_Preprocessing/` và `ThucNghiem/01_Baseline_A/`.
+Mỗi notebook **tự chạy hoàn chỉnh từ đầu tới cuối trên Google Colab GPU** (không tách file `.py` rời rạc), tự gắn Google Drive `/content/drive/MyDrive/KhoaLuan`, tự lưu dữ liệu sạch chuẩn hóa vào `Datasets/FAIDSet_clean_v1.1/` (giữ nguyên `FAIDSet_clean_v1/` để lưu vết lịch sử) và lưu kết quả/checkpoint/SHA-256 vào `ThucNghiem/00_Preprocessing_v1.1/` và `ThucNghiem/01_Baseline_A_v1.1/`.
 
 ---
 
