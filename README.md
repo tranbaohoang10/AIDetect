@@ -18,7 +18,18 @@ AIDetect/
 └── README.md
 ```
 
-Mỗi notebook **tự chạy hoàn chỉnh từ đầu tới cuối trên Google Colab GPU** (không tách file `.py` rời rạc), tự gắn Google Drive `/content/drive/MyDrive/KhoaLuan`, tự lưu dữ liệu sạch chuẩn hóa vào `Datasets/FAIDSet_clean_v1.1/` (giữ nguyên `FAIDSet_clean_v1/` để lưu vết lịch sử) và lưu kết quả/checkpoint/SHA-256 vào `ThucNghiem/00_Preprocessing_v1.1/` và `ThucNghiem/01_Baseline_A_v1.1/`.
+Mỗi notebook **tự chạy hoàn chỉnh từ đầu tới cuối trên Google Colab GPU** (không tách file `.py` rời rạc), tự gắn Google Drive `/content/drive/MyDrive/KhoaLuan`, dùng **duy nhất mốc chuẩn `FAIDSet_clean_v1.1`** tại `Datasets/FAIDSet_clean_v1.1/` và lưu kết quả/checkpoint/SHA-256 tại `ThucNghiem/00_Preprocessing_v1.1/` và `ThucNghiem/01_Baseline_A_v1.1/`. *(Bản `v1` cũ đã được cất gọn vào `LuuTru_LichSu_v1/` để không gây nhầm lẫn khi kéo mã làm Biến thể B & C.)*
+
+### Kết quả mốc chuẩn `01_Baseline_A_v1.1` (3 seed `42/43/44` trên `val_cal`, chưa mở `test_locked`)
+
+| Biến thể (`v1.1`) | Tham số | VI AUROC | VI OOF F1 (`FPR_H`) | EN AUROC | EN OOF F1 (`FPR_H`) |
+|---|---:|---:|---:|---:|---:|
+| `a_raw_p_512` (ResNet-18 tác giả) | 11,31M | `0,8730±0,0036` | `0,5671` (`5,30%`) | `0,8192±0,0029` | `0,5227` (`5,93%`) |
+| `a_clean_3ch_512` (ResNet-18 3ch) | 11,31M | `0,9204±0,0012` | `0,6148` (`5,05%`) | `0,8869±0,0055` | `0,6074` (`5,93%`) |
+| `small_cnn_3ch_512` (SmallCNN 3ch) | **0,276M** | **`0,9273±0,0048`** | **`0,6575` (`4,80%`)** | **`0,9051±0,0016`** | **`0,6793` (`5,19%`)** |
+| `Stats51 HGB` (mốc phụ) | — | `0,9164±0,0016` | `0,6609` (`5,43%`) | `0,8869±0,0043` | `0,6100` (`6,67%`) |
+
+> **Lưu ý đồng bộ cho Biến thể B (Hưng) & Biến thể C (Hoàng):** Cả hai dùng chung tập `Datasets/FAIDSet_clean_v1.1/`, đầu vào 3 kênh sạch `[probs, log_probs, z_t]` (`MAX_LEN = 512`), 3 seed `42/43/44`, và cùng bộ Calibration 2 bước + 5-fold `StratifiedGroupKFold` OOF trên `val_cal`.
 
 ---
 
